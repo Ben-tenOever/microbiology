@@ -115,6 +115,14 @@ footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--la
 .dates .dy { display: block; font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
 .dates .what { font-weight: 600; color: var(--nyu-deep); font-size: .95rem; line-height: 1.3; }
 .dates .where { display: block; font-size: .8rem; color: var(--text-soft); font-weight: 400; margin-top: .1rem; }
+.past { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.pastcard { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center; text-decoration: none; color: inherit; padding: 1rem 1.1rem; }
+.pastcard:hover { border-color: #d9c9f2; background: linear-gradient(0deg, #fff, var(--lav)); }
+.pastcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.pastcard h3 { margin: .15rem 0 .35rem; font-size: 1rem; line-height: 1.3; color: var(--nyu-deep); }
+.pastcard .lnk { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; font-weight: 600; color: var(--nyu-purple); }
+.pastcard .lnk svg { width: 14px; height: 14px; }
+@media (max-width: 760px) { .past { grid-template-columns: 1fr; } .pastcard { grid-template-columns: 120px 1fr; } }
 </style>
 </head>
 <body>
@@ -170,6 +178,26 @@ footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--la
       <span class="btn inline">View the slides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </div>
   </a>
+
+
+  <div class="past">
+    <a class="card pastcard" href="slides.html?y=2025">
+      <img src="slides/2025/thumb-01.jpg" alt="Title slide: The Next Chapter" loading="lazy" />
+      <div>
+        <div class="kicker">The 2025 address &middot; 12 September</div>
+        <h3>The Next Chapter: Microbiology&rsquo;s Future in a Changing World</h3>
+        <span class="lnk">View the slides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="card pastcard" href="slides.html?y=2024">
+      <img src="slides/2024/thumb-01.jpg" alt="Title slide: The First Chapter" loading="lazy" />
+      <div>
+        <div class="kicker">The 2024 address &middot; 11 September</div>
+        <h3>The First Chapter: The Future of NYU Microbiology</h3>
+        <span class="lnk">View the slides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </div>
 
   <div class="grid">
 

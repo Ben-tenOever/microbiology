@@ -102,6 +102,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b99be6; outline-offs
 footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--lav);
   font-size: .8rem; color: #555; text-align: center; }
 footer a { color: var(--nyu-purple); font-weight: 600; }
+.years { display: flex; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.years a { text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--nyu-purple); background: #fff;
+  border: 1.5px solid var(--border-subtle); border-radius: 999px; padding: .35rem 1rem; }
+.years a:hover { border-color: #b99be6; }
+.years a[aria-current="page"] { background: var(--nyu-purple); border-color: var(--nyu-purple); color: #fff; }
 </style>
 </head>
 <body>
@@ -124,14 +129,20 @@ footer a { color: var(--nyu-purple); font-weight: 600; }
 
 <main>
 
+  <div class="years" role="tablist" aria-label="Address year">
+    <a href="slides.html" data-y="2026">2026</a>
+    <a href="slides.html?y=2025" data-y="2025">2025</a>
+    <a href="slides.html?y=2024" data-y="2024">2024</a>
+  </div>
+
   <section class="card intro">
     <div>
-      <div class="kicker">Annual Department of Microbiology Address &middot; 23 September 2026</div>
-      <h2>Credit Where It&rsquo;s Due</h2>
+      <div class="kicker" id="kicker">Annual Department of Microbiology Address &middot; 23 September 2026</div>
+      <h2 id="deckTitle">Credit Where It&rsquo;s Due</h2>
       <div class="sub">Benjamin tenOever, PhD &middot; Chair, Department of Microbiology &middot; <span id="count"></span> slides</div>
     </div>
     <div class="actions">
-      <a class="btn" href="slides/DeptAddress_2026.pdf" download>
+      <a class="btn" id="pdf" href="slides/DeptAddress_2026.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         Download PDF</a>
       <button type="button" class="btn ghost" id="fs">
@@ -166,13 +177,31 @@ footer a { color: var(--nyu-purple); font-weight: 600; }
   Department of Microbiology &middot; NYU Grossman School of Medicine &middot; <a href="./">All department resources</a>
 </footer>
 
-<script src="slides/slides.js"></script>
 <script>
 (function () {
+  var DECKS = {
+    "2026": { base: "slides/", title: "Credit Where It\u2019s Due", date: "23 September 2026" },
+    "2025": { base: "slides/2025/", title: "The Next Chapter: Microbiology\u2019s Future in a Changing World", date: "12 September 2025" },
+    "2024": { base: "slides/2024/", title: "The First Chapter: The Future of NYU Microbiology", date: "11 September 2024" }
+  };
+  var y = new URLSearchParams(location.search).get("y");
+  if (!DECKS[y]) y = "2026";
+  var D = DECKS[y];
+  document.querySelectorAll(".years a").forEach(function (a) { if (a.dataset.y === y) a.setAttribute("aria-current", "page"); });
+  document.getElementById("kicker").textContent = "Annual Department of Microbiology Address \u00b7 " + D.date;
+  document.getElementById("deckTitle").textContent = D.title;
+  document.getElementById("pdf").href = "slides/DeptAddress_" + y + ".pdf";
+  document.title = "Address Slides " + y + " \u2014 Department of Microbiology, NYU Grossman School of Medicine";
+  var tag = document.createElement("script");
+  tag.src = D.base + "slides.js";
+  tag.onload = function () { start(D.base); };
+  document.body.appendChild(tag);
+})();
+function start(BASE) {
   var S = window.SLIDES, N = S.length, cur = 0;
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function src(i, kind) { return "slides/" + kind + "-" + pad(i + 1) + ".jpg"; }
+  function src(i, kind) { return BASE + kind + "-" + pad(i + 1) + ".jpg"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
   $("count").textContent = N;
 
@@ -224,7 +253,7 @@ footer a { color: var(--nyu-purple); font-weight: 600; }
   var h = parseInt((location.hash || "").slice(1), 10);
   go(h >= 1 && h <= N ? h - 1 : 0, true);
   window.addEventListener("hashchange", function () { var k = parseInt(location.hash.slice(1), 10); if (k >= 1 && k <= N && k - 1 !== cur) go(k - 1, true); });
-})();
+}
 </script>
 </body>
 </html>
