@@ -29,17 +29,12 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 header { background: #ffffff; color: var(--nyu-purple); padding: 1.1rem 2rem 1rem;
   border-bottom: 5px solid var(--nyu-purple);
   display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
-header .brand { flex: 0 0 auto; display: flex; align-items: center; }
-header .brand img { height: 52px; width: auto; display: block; border-radius: .3rem; }
-header .brand + .titles { border-left: 1px solid var(--border-subtle); padding-left: 1.15rem; }
 header .titles { flex: 1 1 260px; min-width: 0; }
 header h1 { margin: 0; font-size: 1.9rem; color: var(--nyu-purple); }
 header p { margin: .2rem 0 0; color: var(--text-soft); font-size: .95rem; }
 @media (max-width: 560px) {
   header { gap: .6rem; padding: 1rem 1rem .9rem; }
   header .titles { flex: 1 1 100%; }
-  header .brand + .titles { border-left: 0; padding-left: 0; }
-  header .brand img { height: 40px; }
   header h1 { font-size: 1.55rem; }
 }
 nav { position: sticky; top: 0; background: var(--lav); border-bottom: 1px solid #ddd4ff;
@@ -111,13 +106,20 @@ footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--la
 .feature p { margin: .4rem 0 .9rem; font-size: .92rem; }
 .btn.inline { display: inline-flex; margin-top: 0; }
 @media (max-width: 640px) { .feature { grid-template-columns: 1fr; gap: .9rem; } }
+.dates { margin-top: 1.1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem; }
+.dates h3 { margin: 0 0 .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-soft); }
+.dates ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .7rem; }
+.dates li { display: flex; align-items: center; gap: .8rem; background: var(--lav); border: 1px solid #e4dbf5; border-radius: .7rem; padding: .6rem .75rem; }
+.dates .when { flex: 0 0 auto; min-width: 3.6rem; text-align: center; background: var(--nyu-purple); color: #fff; border-radius: .55rem; padding: .3rem .4rem; line-height: 1.1; }
+.dates .mo { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.dates .dy { display: block; font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+.dates .what { font-weight: 600; color: var(--nyu-deep); font-size: .95rem; line-height: 1.3; }
+.dates .where { display: block; font-size: .8rem; color: var(--text-soft); font-weight: 400; margin-top: .1rem; }
 </style>
 </head>
 <body>
 
 <header>
-  <span class="brand"><img src="https://ben-tenoever.github.io/grants/assets/nyulh-logo.png" alt="NYU Langone Health"
-    onerror="this.parentNode.remove()" /></span>
   <span class="titles">
     <h1>Microbiology Resources</h1>
     <p>Department of Microbiology &middot; NYU Grossman School of Medicine</p>
@@ -142,6 +144,21 @@ footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--la
   <section class="card">
     <h2>Everything from the Departmental Address, in one place</h2>
     <p class="lede">Each link and QR code from the 2026 address is below. Bookmark this page; it will be kept up to date as new resources are added.</p>
+    <div class="dates">
+      <h3>Save the dates</h3>
+      <ol>
+        <li data-end="2026-11-17"><span class="when"><span class="mo">Nov</span><span class="dy">17</span></span>
+          <span class="what">Faculty and Staff Website Photoshoot</span></li>
+        <li data-end="2026-12-04"><span class="when"><span class="mo">Dec</span><span class="dy">4</span></span>
+          <span class="what">Departmental Holiday Party<span class="where">Apella</span></span></li>
+        <li data-end="2027-02-10"><span class="when"><span class="mo">Feb</span><span class="dy">9&ndash;10</span></span>
+          <span class="what">Faculty Recruitment Symposium I</span></li>
+        <li data-end="2027-02-19"><span class="when"><span class="mo">Feb</span><span class="dy">18&ndash;19</span></span>
+          <span class="what">Faculty Recruitment Symposium II</span></li>
+        <li data-end="2027-05-14"><span class="when"><span class="mo">May</span><span class="dy">14</span></span>
+          <span class="what">Departmental Annual Retreat<span class="where">320 Park Avenue</span></span></li>
+      </ol>
+    </div>
   </section>
 
   <a class="card feature" href="slides.html" id="slides">
@@ -272,6 +289,12 @@ footer { border-top: 1px solid #ddd4ff; padding: 1rem 2rem; background: var(--la
   }
   window.addEventListener("scroll", mark, { passive: true }); mark();
 })();
+</script>
+<script>
+(function(){var t=new Date();t.setHours(0,0,0,0);
+document.querySelectorAll('.dates li[data-end]').forEach(function(li){
+var e=new Date(li.dataset.end+'T23:59:59');if(e<t)li.remove();});
+var d=document.querySelector('.dates');if(d&&!d.querySelector('li'))d.remove();})();
 </script>
 </body>
 </html>
