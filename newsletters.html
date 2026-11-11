@@ -29,17 +29,12 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 header { background: #ffffff; color: var(--nyu-purple); padding: 1.1rem 2rem 1rem;
   border-bottom: 5px solid var(--nyu-purple);
   display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
-header .brand { flex: 0 0 auto; display: flex; align-items: center; }
-header .brand img { height: 52px; width: auto; display: block; border-radius: .3rem; }
-header .brand + .titles { border-left: 1px solid var(--border-subtle); padding-left: 1.15rem; }
 header .titles { flex: 1 1 260px; min-width: 0; }
 header h1 { margin: 0; font-size: 1.9rem; color: var(--nyu-purple); }
 header p { margin: .2rem 0 0; color: var(--text-soft); font-size: .95rem; }
 @media (max-width: 560px) {
   header { gap: .6rem; padding: 1rem 1rem .9rem; }
   header .titles { flex: 1 1 100%; }
-  header .brand + .titles { border-left: 0; padding-left: 0; }
-  header .brand img { height: 40px; }
   header h1 { font-size: 1.55rem; }
 }
 nav { position: sticky; top: 0; background: var(--lav); border-bottom: 1px solid #ddd4ff;
@@ -90,8 +85,6 @@ footer a { color: var(--nyu-purple); font-weight: 600; }
 <body>
 
 <header>
-  <span class="brand"><img src="https://ben-tenoever.github.io/grants/assets/nyulh-logo.png" alt="NYU Langone Health"
-    onerror="this.parentNode.remove()" /></span>
   <span class="titles">
     <h1>Microbiology Resources</h1>
     <p>Department of Microbiology &middot; NYU Grossman School of Medicine</p>
@@ -100,7 +93,7 @@ footer a { color: var(--nyu-purple); font-weight: 600; }
 
 <nav aria-label="Site">
   <a href="./">Resources</a>
-  <a href="slides.html">Address slides</a>
+  <a href="slides.html">Departmental Addresses</a>
   <a href="conferences.html">Conferences</a>
   <a href="newsletters.html" class="here" aria-current="page">Newsletters</a>
 </nav>
