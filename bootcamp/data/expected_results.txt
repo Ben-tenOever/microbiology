@@ -1,0 +1,13 @@
+Expected results for the PR8 practice dataset, to check your own run
+
+Reference (NCBI accessions AF389115.1 to AF389122.1) is influenza A/Puerto Rico/8/34, 8 segments, about 13.6 kb total
+Reads (first 50,000 reads of NCBI SRA run SRR7081843, single-end, 150 bp, MiSeq)
+Test alignment (minimap2 short-read preset, primary alignments with MAPQ 20 or higher)
+
+Total reads                       50,000
+Mapped at MAPQ 20 or higher       47,678 (95.4 percent)
+Segment 4, AF389118.1 (HA)        47,678 (every mapped read)
+All other segments                0
+
+Teaching point. nearly all reads map to one segment. Check the study design behind the reads before you interpret that.
+Your numbers should land close to these values, not exactly on them, because trimming and aligner settings shift counts slightly.
