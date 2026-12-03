@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Bootcamp &mdash; Department of Microbiology, NYU Grossman School of Medicine</title>
+<meta name="description" content="Prompts, practice data and step-by-step tabs for the Department of Microbiology AI bootcamp." />
+<meta property="og:title" content="AI Bootcamp" />
+<meta property="og:description" content="Prompts, practice data and step-by-step tabs for the department AI bootcamp." />
+<meta property="og:url" content="https://ben-tenoever.github.io/microbiology/bootcamp.html" />
+<meta name="theme-color" content="#4F2C85" />
+<style>
+:root {
+  --nyu-purple: #4F2C85;
+  --nyu-deep: #2a1a49;
+  --bg-light: #f5f5f7;
+  --card-bg: #ffffff;
+  --border-subtle: #e3e3ee;
+  --text-main: #222222;
+  --text-soft: #56566a;
+  --lav: #faf7ff;
+  --amber-bg: #fdf6e3;
+  --amber-line: #e6d3a3;
+  --amber-ink: #7a5200;
+}
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0; background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+header { background: #ffffff; padding: 1.1rem 2rem 1rem; border-bottom: 5px solid var(--nyu-purple); }
+header h1 { margin: 0; font-size: 1.9rem; color: var(--nyu-purple); }
+header p { margin: .2rem 0 0; color: var(--text-soft); font-size: .95rem; }
+nav { position: sticky; top: 0; background: var(--lav); border-bottom: 1px solid #ddd4ff;
+  padding: .45rem 2rem; display: flex; gap: .35rem; flex-wrap: wrap; z-index: 10; }
+nav a { text-decoration: none; color: var(--nyu-purple); font-size: .9rem; padding: .25rem .7rem; border-radius: 999px; font-weight: 500; }
+nav a:hover { background: rgba(79,44,133,.08); }
+nav a.back { margin-left: auto; }
+main { max-width: 1060px; margin: 0 auto; padding: 2rem 2.25rem 3rem; }
+section.card { background: var(--card-bg); border-radius: .9rem; padding: 1.6rem 1.8rem; margin-bottom: 1.4rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05); border: 1px solid var(--border-subtle); scroll-margin-top: 4rem; }
+h2 { margin: 0 0 .4rem; color: var(--nyu-purple); }
+h3 { margin: 1.3rem 0 .4rem; color: var(--nyu-deep); font-size: 1.05rem; }
+.lede { color: var(--text-soft); margin: 0 0 .6rem; max-width: 72ch; }
+.kicker { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-soft); }
+.prompt { position: relative; background: var(--lav); border: 1px solid #e4dbf5; border-radius: .6rem; padding: .8rem 1rem; margin: .6rem 0; }
+.prompt pre { margin: 0; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: .88rem; color: var(--nyu-deep); }
+button.copy { font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; background: #fff; color: var(--nyu-purple);
+  border: 1px solid var(--nyu-purple); border-radius: 999px; padding: .2rem .7rem; margin-bottom: .4rem; }
+button.copy:hover { background: rgba(79,44,133,.08); }
+.btn { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; text-decoration: none; color: #fff;
+  background: var(--nyu-purple); border-radius: 999px; padding: .5rem 1rem; margin: .3rem .4rem .3rem 0; font-size: .92rem; }
+.btn.alt { background: #fff; color: var(--nyu-purple); border: 1.5px solid var(--nyu-purple); }
+ol.steps, ul.plain { padding-left: 1.2rem; }
+ol.steps li, ul.plain li { margin: .35rem 0; }
+.note { font-size: .88rem; color: var(--amber-ink); background: var(--amber-bg); border-left: 3px solid var(--amber-line);
+  padding: .45rem .7rem; border-radius: .3rem; margin: .8rem 0; }
+.check { font-size: .92rem; color: var(--text-soft); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } main { padding: 1.2rem 1rem; } nav { padding: .4rem 1rem; } }
+@media print { nav, button.copy { display: none; } section.card { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AI Bootcamp</h1>
+  <p>Department of Microbiology &middot; NYU Grossman School of Medicine</p>
+</header>
+
+<nav aria-label="Bootcamp tabs">
+  <a href="#start" class="here">Start</a>
+  <a href="#connectors">Connectors</a>
+  <a href="#rnaseq">RNA-seq</a>
+  <a href="#narration">Narration</a>
+  <a href="#profile">Digital profile</a>
+  <a href="#folders">Folders</a>
+  <a href="#orchestration">Orchestration</a>
+  <a href="#safety">Safety</a>
+  <a href="index.html" class="back">Back to Resources</a>
+</nav>
+
+<main>
+
+  <section class="card" id="start">
+    <p class="kicker">Start here</p>
+    <h2>Get set up in five minutes</h2>
+    <p class="lede">Everything in this bootcamp runs in a chat window with a paid plan. You do not need to write code.</p>
+    <ol class="steps">
+      <li>Log in to Claude or ChatGPT on the browser you use most, with a paid plan.</li>
+      <li>On your laptop, make a folder called <b>bootcamp</b> in Documents.</li>
+      <li>Download the three practice files below into that folder.</li>
+      <li>Keep a copy of the project brief template. You will fill it in during the Folders tab.</li>
+    </ol>
+    <div>
+      <a class="btn" href="bootcamp/data/pr8_reference_8_segments.fasta" download>Reference (FASTA)</a>
+      <a class="btn" href="bootcamp/data/pr8_reads_50k_single_end.fastq.gz" download>Practice reads (2.6 MB)</a>
+      <a class="btn alt" href="bootcamp/data/expected_results.txt" download>Expected results</a>
+      <a class="btn alt" href="bootcamp/data/brief-template.md" download>Project brief template</a>
+    </div>
+    <p class="check">The reads are the first 50,000 reads from a public NCBI run of influenza A/Puerto Rico/8/34 (PR8). The reference is the matching 8-segment genome from NCBI.</p>
+  </section>
+
+  <section class="card" id="connectors">
+    <p class="kicker">Skill 1</p>
+    <h2>Connectors for email and data</h2>
+    <p class="lede">Connect one mail or file service, then ask questions in plain language. Start read-only. Claude drafts, and you send.</p>
+    <h3>Try these three prompts on your own inbox</h3>
+    <div class="prompt"><button class="copy" data-target="c1">Copy prompt</button>
+      <pre id="c1">List my unread email from the last three days, grouped by sender. Do not reply to anything.</pre></div>
+    <div class="prompt"><button class="copy" data-target="c2">Copy prompt</button>
+      <pre id="c2">From those threads, list only the decisions I need to make. Include a deadline if one is mentioned.</pre></div>
+    <div class="prompt"><button class="copy" data-target="c3">Copy prompt</button>
+      <pre id="c3">Draft a reply to the message from [name] that confirms the meeting and asks for two dates. Save it as a draft only.</pre></div>
+    <div class="note">If your mail is Outlook on the web and no connector is available, open the mailbox in your browser and ask Claude to work from what is on the screen.</div>
+  </section>
+
+  <section class="card" id="rnaseq">
+    <p class="kicker">Skill 2</p>
+    <h2>RNA-seq from reads to counts</h2>
+    <p class="lede">Small reads and a small reference let every step finish in minutes. Put the three practice files in your bootcamp folder first.</p>
+    <h3>Run these prompts in order, with the bootcamp folder attached</h3>
+    <div class="prompt"><button class="copy" data-target="r1">Copy prompt</button>
+      <pre id="r1">I have a reference FASTA and 50,000 single-end reads in this folder. Check read quality and summarize it in a table. Do not change the raw files.</pre></div>
+    <div class="prompt"><button class="copy" data-target="r2">Copy prompt</button>
+      <pre id="r2">Trim adapters and low-quality ends from the reads. Report how many reads survive, and keep the trimmed file separate from the raw file.</pre></div>
+    <div class="prompt"><button class="copy" data-target="r3">Copy prompt</button>
+      <pre id="r3">Align the trimmed reads to the reference. Report the mapping rate for each segment, counting only primary alignments with MAPQ 20 or higher.</pre></div>
+    <div class="prompt"><button class="copy" data-target="r4">Copy prompt</button>
+      <pre id="r4">Count reads per segment, plot coverage across the genome, and tell me what fraction of mapped reads fall on each segment.</pre></div>
+    <h3>Check your result</h3>
+    <p class="lede">Compare your totals with the expected results file. Your numbers should land close to them, not exactly on them.</p>
+    <div class="note">Most reads map to one segment in this dataset. Ask Claude what the study design implies before you draw any biological conclusion from that.</div>
+  </section>
+
+  <section class="card" id="narration">
+    <p class="kicker">Skill 3</p>
+    <h2>Turn a deck into a narrated MP3</h2>
+    <p class="lede">Export your slides, write a spoken script, then generate audio. Keep slides sparse so the narration carries the detail.</p>
+    <ol class="steps">
+      <li>Export your deck as a PDF.</li>
+      <li>Ask for a spoken script, one paragraph per slide.</li>
+      <li>Generate audio with a text-to-speech tool, one MP3 per slide.</li>
+    </ol>
+    <div class="prompt"><button class="copy" data-target="n1">Copy prompt</button>
+      <pre id="n1">Here is my slide deck as a PDF. Write a spoken script with one paragraph per slide. Write it for speaking at a natural pace, and keep each paragraph under 60 seconds when read aloud.</pre></div>
+    <div class="prompt"><button class="copy" data-target="n2">Copy prompt</button>
+      <pre id="n2">Using the script above, write a short Python program that turns each paragraph into one MP3 file, named by slide number. Explain each step before you run it.</pre></div>
+  </section>
+
+  <section class="card" id="profile">
+    <p class="kicker">Skill 4</p>
+    <h2>Clean up your digital profile</h2>
+    <p class="lede">Public profiles drift out of date. Claude can find them and list the mismatches. You decide what to change.</p>
+    <div class="prompt"><button class="copy" data-target="p1">Copy prompt</button>
+      <pre id="p1">Search the web for [your full name] with my institution. List every public profile you find, and mark which ones show my current title and affiliation. Do not guess any details.</pre></div>
+    <div class="prompt"><button class="copy" data-target="p2">Copy prompt</button>
+      <pre id="p2">Draft a one-paragraph bio in the third person, using only the facts I confirm. My confirmed facts are [paste your confirmed facts].</pre></div>
+    <div class="prompt"><button class="copy" data-target="p3">Copy prompt</button>
+      <pre id="p3">Of the profiles you found, which should I update first, and what exactly should change on each?</pre></div>
+  </section>
+
+  <section class="card" id="folders">
+    <p class="kicker">Skill 5</p>
+    <h2>Folders and project briefs</h2>
+    <p class="lede">One folder per project, with a short brief at the top. Attach the brief at the start of every session and you never start from zero.</p>
+    <div class="prompt"><button class="copy" data-target="f1">Copy prompt</button>
+      <pre id="f1">Using only the text I paste below, fill in the project brief template with the headings Goal, Sources, Decisions so far, and Next step. My notes are [paste notes here].</pre></div>
+    <div class="prompt"><button class="copy" data-target="f2">Copy prompt</button>
+      <pre id="f2">Read the project brief attached to this chat. Summarize where we left off, then list the next step and anything still open.</pre></div>
+  </section>
+
+  <section class="card" id="orchestration">
+    <p class="kicker">Last skill</p>
+    <h2>Multi-agent orchestration</h2>
+    <p class="lede">One lead splits a task into parts, several agents work on the parts, and the lead checks the results. This is the most complex skill, so try it after the others.</p>
+    <div class="prompt"><button class="copy" data-target="o1">Copy prompt</button>
+      <pre id="o1">Split this task into three independent parts for separate agents. The first part collects and summarizes the sources, the second checks every number against its source, and the third drafts the section. Each agent writes to its own file. Then reconcile the three files and list any disagreements.</pre></div>
+    <div class="note">Start with a small task, and check each agent's output before you trust the combined result.</div>
+  </section>
+
+  <section class="card" id="safety">
+    <p class="kicker">Before you upload</p>
+    <h2>Protect what is not yours to share</h2>
+    <ul class="plain">
+      <li>Check NYU policy before you share unpublished results with any AI tool.</li>
+      <li>Do not upload identifiable patient or participant data unless it is approved for that use.</li>
+      <li>Never paste passwords, keys or tokens into a chat.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.target).innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy prompt'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
