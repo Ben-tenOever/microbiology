@@ -96,6 +96,12 @@ ol.steps li, ul.plain li { margin: .35rem 0; }
       <a class="btn alt" href="bootcamp/data/expected_results.txt" download>Expected results</a>
       <a class="btn alt" href="bootcamp/data/brief-template.md" download>Project brief template</a>
     </div>
+    <h3>Using Codex instead</h3>
+    <ul class="plain">
+      <li>Project instructions go in AGENTS.md. The Folders tab explains the file.</li>
+      <li>Codex has a Chrome extension called Control Chrome with Codex in the Chrome Web Store. We have not tested it for this workshop, so check the publisher and the permissions before you install it.</li>
+      <li>Codex connects other tools through MCP servers, configured in ~/.codex/config.toml. The Chrome route above is the one we use for OMERO and mail.</li>
+    </ul>
     <p class="check">The reads are the first 50,000 reads from a public NCBI run of influenza A/Puerto Rico/8/34 (PR8). The reference is the matching 8-segment genome from NCBI.</p>
   </section>
 
@@ -110,7 +116,20 @@ ol.steps li, ul.plain li { margin: .35rem 0; }
       <pre id="c2">From those threads, list only the decisions I need to make. Include a deadline if one is mentioned.</pre></div>
     <div class="prompt"><button class="copy" data-target="c3">Copy prompt</button>
       <pre id="c3">Draft a reply to the message from [name] that confirms the meeting and asks for two dates. Save it as a draft only.</pre></div>
-    <div class="note">If your mail is Outlook on the web and no connector is available, open the mailbox in your browser and ask Claude to work from what is on the screen.</div>
+    <h3>Set up Claude in Chrome once</h3>
+    <p class="lede">This is how we reach OMERO and mail in the workshop. It works only in Google Chrome, and it needs a paid plan.</p>
+    <ol class="steps">
+      <li>Open Google Chrome. Claude in Chrome does not run in Edge, Brave or other Chromium browsers, or on phones.</li>
+      <li>Open the Chrome Web Store, search for Claude in Chrome from Anthropic, and click Add to Chrome.</li>
+      <li>In the Claude desktop app, click your initials in the lower left corner, choose Settings, open Connectors, click Configure next to Claude in Chrome, and toggle it on.</li>
+      <li>In each new chat, open the Connectors menu and turn on Claude in Chrome. It is off by default for every conversation.</li>
+      <li>Click the Claude icon in the Chrome toolbar to open the side panel. Claude uses your own Chrome sign-ins, so keep OMERO and your mail open and signed in.</li>
+    </ol>
+    <div class="note">Claude in Chrome can click and type on websites as you. Keep prompts read-only at first, and review anything it is about to send, submit or delete.</div>
+    <h3>OMERO in the browser</h3>
+    <div class="prompt"><button class="copy" data-target="c4">Copy prompt</button>
+      <pre id="c4">Open my OMERO session in Chrome and list the datasets in the project named [project name]. Report the dataset names, image counts and acquisition dates. Do not change anything.</pre></div>
+    <div class="note">Mail on Outlook on the web works the same way, through your signed-in Chrome session.</div>
   </section>
 
   <section class="card" id="rnaseq">
@@ -166,6 +185,13 @@ ol.steps li, ul.plain li { margin: .35rem 0; }
       <pre id="f1">Using only the text I paste below, fill in the project brief template with the headings Goal, Sources, Decisions so far, and Next step. My notes are [paste notes here].</pre></div>
     <div class="prompt"><button class="copy" data-target="f2">Copy prompt</button>
       <pre id="f2">Read the project brief attached to this chat. Summarize where we left off, then list the next step and anything still open.</pre></div>
+    <h3>Project instructions, Claude Code or Codex</h3>
+    <p class="lede">Save the brief as a standing instruction file at the top of the project folder. The same text works in both tools. Only the file name changes.</p>
+    <ul class="plain">
+      <li><b>Claude Code</b> reads a file called <b>CLAUDE.md</b> from the project folder.</li>
+      <li><b>Codex</b> reads a file called <b>AGENTS.md</b> from the project folder. Your personal defaults can live in ~/.codex/AGENTS.md, which applies to every project.</li>
+    </ul>
+    <div class="note">Use the brief template as the starting point, and rename the copy to CLAUDE.md or AGENTS.md depending on your tool.</div>
   </section>
 
   <section class="card" id="orchestration">
